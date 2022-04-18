@@ -2977,6 +2977,10 @@ extern "C" {
  */
 #define SDL_HINT_X11_WINDOW_TYPE "SDL_X11_WINDOW_TYPE"
 
+#ifdef __PS4__
+#define SDL_HINT_PS4_PIGLET_MODULES_PATH "SDL_PS4_PIGLET_MODULES_PATH"
+#endif
+
 /**
  * A variable that decides whether to send SDL_QUIT when closing the final
  * window.
