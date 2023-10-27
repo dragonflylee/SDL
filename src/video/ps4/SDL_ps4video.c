@@ -95,9 +95,6 @@ PS4_LoadModules() {
         return SDL_SetError("PS4_LoadModules: sceUserServiceInitialize failed (0x%08x)", ret);
     }
 
-    // hide splash screen (is this mandatory ?)
-    sceSystemServiceHideSplashScreen();
-
     ps4_init_done = true;
     return 0;
 }
@@ -201,8 +198,15 @@ PS4_VideoInit(_THIS) {
     SDL_DisplayMode current_mode;
 
     SDL_zero(current_mode);
-    current_mode.w = 1920;
-    current_mode.h = 1080;
+    if (sceKernelIsNeoMode()) {
+        // ps4 pro
+        current_mode.w = 3840;
+        current_mode.h = 2160;
+    } else {
+        // ps4
+        current_mode.w = 1920;
+        current_mode.h = 1080;
+    }
     current_mode.refresh_rate = 60;
     current_mode.format = SDL_PIXELFORMAT_RGBA8888;
     current_mode.driverdata = NULL;
@@ -247,8 +251,21 @@ PS4_GetDisplayModes(_THIS, SDL_VideoDisplay *display) {
 
     SDL_DisplayMode mode;
 
-    // 1920x1080 RGBA8888, default mode
-    SDL_AddDisplayMode(display, &display->current_mode);
+    // 3840x2160 RGBA8888, ps4 pro default mode
+    SDL_zero(mode);
+    mode.w = 3840;
+    mode.h = 2160;
+    mode.refresh_rate = 60;
+    mode.format = SDL_PIXELFORMAT_RGBA8888;
+    SDL_AddDisplayMode(display, &mode);
+
+    // 1920x1080 RGBA8888, ps4 default mode
+    SDL_zero(mode);
+    mode.w = 1920;
+    mode.h = 1080;
+    mode.refresh_rate = 60;
+    mode.format = SDL_PIXELFORMAT_RGBA8888;
+    SDL_AddDisplayMode(display, &mode);
 
     // 1280x720 RGBA8888
     SDL_zero(mode);

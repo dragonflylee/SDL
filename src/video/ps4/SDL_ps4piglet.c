@@ -180,11 +180,16 @@ int PS4_PigletInit() {
     ps4_pgl_config.size = sizeof(ps4_pgl_config);
     ps4_pgl_config.flags = 0;
     ps4_pgl_config.systemSharedMemorySize = 256 * 1024 * 1024;
-    ps4_pgl_config.videoSharedMemorySize = 256 * 1024 * 1024;
+    ps4_pgl_config.videoSharedMemorySize = 512 * 1024 * 1024;
     ps4_pgl_config.drawCommandBufferSize = 1 * 1024 * 1024;
     ps4_pgl_config.lcueResourceBufferSize = 1 * 1024 * 1024;
-    ps4_pgl_config.dbgPosCmd_0x40 = 1920;
-    ps4_pgl_config.dbgPosCmd_0x44 = 1080;
+    if (sceKernelIsNeoMode()) {
+        ps4_pgl_config.dbgPosCmd_0x40 = 3840;
+        ps4_pgl_config.dbgPosCmd_0x44 = 2160;
+    } else {
+        ps4_pgl_config.dbgPosCmd_0x40 = 1920;
+        ps4_pgl_config.dbgPosCmd_0x44 = 1080;
+    }
     ps4_pgl_config.unk_0x5C = 2;
 
     if (!scePigletSetConfigurationVSH(&ps4_pgl_config)) {

@@ -400,11 +400,11 @@ PS4_JoystickGetGamepadMapping(int device_index, SDL_GamepadMapping *out) {
     out->y.kind = EMappingKind_Button;
     out->y.target = 3;
     out->back.kind = EMappingKind_Button;
-    out->back.target = 4;
+    out->back.target = 6;
     //out->guide.kind = EMappingKind_Button;
     //out->guide.target = 5;
     out->start.kind = EMappingKind_Button;
-    out->start.target = 6;
+    out->start.target = 4;
     out->leftstick.kind = EMappingKind_Button;
     out->leftstick.target = 7;
     out->rightstick.kind = EMappingKind_Button;
